@@ -9,7 +9,7 @@
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0
+            padding: 0;
         }
 
         body {
@@ -19,7 +19,7 @@
             background: radial-gradient(circle at top, #132238, #070b12 70%);
             color: #e6edf3;
             font-family: Consolas, "Segoe UI", monospace;
-            padding: 24px
+            padding: 24px;
         }
 
         .card {
@@ -29,7 +29,7 @@
             border: 1px solid #2dd4bf;
             border-radius: 14px;
             padding: 28px;
-            box-shadow: 0 0 35px rgba(45, 212, 191, 0.2)
+            box-shadow: 0 0 35px rgba(45, 212, 191, 0.2);
         }
 
         .badge {
@@ -40,19 +40,19 @@
             background: rgba(45, 212, 191, 0.15);
             color: #5eead4;
             border: 1px solid rgba(45, 212, 191, 0.4);
-            margin-bottom: 14px
+            margin-bottom: 14px;
         }
 
         h1 {
             font-size: 26px;
             color: #e20f21;
-            margin-bottom: 10px
+            margin-bottom: 10px;
         }
 
         p {
             line-height: 1.6;
             color: #cbd5e1;
-            margin-bottom: 18px
+            margin-bottom: 18px;
         }
 
         .status {
@@ -62,7 +62,7 @@
             border-radius: 6px;
             margin-bottom: 20px;
             font-size: 14px;
-            color: #86efac
+            color: #86efac;
         }
 
         button {
@@ -74,12 +74,12 @@
             padding: 11px 18px;
             font-weight: 700;
             font-family: inherit;
-            font-size: 14px
+            font-size: 14px;
         }
 
         .pulse {
             border-color: #f59e0b;
-            box-shadow: 0 0 35px rgba(245, 158, 11, 0.28)
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.28);
         }
     </style>
 </head>
@@ -89,10 +89,21 @@
         <div class="badge">GIT + DOCKER • NGINX</div>
         <h1>Привіт, чим можу допомогти?</h1>
         <p>Сторінка зібрана у власний образ <strong>my-hello-site</strong> та віддається з контейнера.</p>
-        <div class="status" id="status">Статус: все ЗАЇБІСЬ.</div><button
-            id="btn" type="button">Перевірити деплой</button>
+        <div class="status" id="status">Статус: все ЗАЇБІСЬ.</div>
+        <button id="btn" type="button">Перевірити</button>
     </div>
-    <script>const btn = document.getElementById("btn"); const status = document.getElementById("status"); const card = document.getElementById("card"); let active = false; btn.addEventListener("click", () => {active = !active; card.classList.toggle("pulse", active); status.textContent = active ? "Статус: інтерактивна перевірка пройшла успішно у браузері!" : "Статус: гілка main синхронізована, контейнер готовий до роботи.";});</script>
+    <script>
+        const btn = document.getElementById("btn");
+        const status = document.getElementById("status");
+        const card = document.getElementById("card");
+        let active = false;
+
+        btn.addEventListener("click", () => {
+            active = !active;
+            card.classList.toggle("pulse", active);
+            status.textContent = active ? "ЗАЇБІСЬ" : "Статус: все ЗАЇБІСЬ.";
+        });
+    </script>
 </body>
 
 </html>
